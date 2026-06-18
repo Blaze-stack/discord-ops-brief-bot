@@ -1,0 +1,75 @@
+{
+  "discord": {
+    "bot_token_env": "DISCORD_BOT_TOKEN",
+    "application_id": "123456789012345678"
+  },
+  "briefing": {
+    "title": "Operations Brief",
+    "timezone": "UTC",
+    "max_events": 8
+  },
+  "channels": [
+    {
+      "name": "ops",
+      "channel_id": "111111111111111111",
+      "webhook_url_env": "DISCORD_OPS_WEBHOOK_URL",
+      "mention_role_ids": ["222222222222222222"]
+    },
+    {
+      "name": "market-watch",
+      "channel_id": "333333333333333333",
+      "webhook_url_env": "DISCORD_MARKET_WEBHOOK_URL",
+      "mention_role_ids": []
+    }
+  ],
+  "endpoints": [
+    {
+      "name": "chainlog",
+      "type": "chainlog",
+      "url": "https://chainlog.example.com/events.json",
+      "timeout_seconds": 10,
+      "max_items": 25
+    },
+    {
+      "name": "public-ops-status",
+      "type": "public_ops_status",
+      "url": "https://status.example.com/api/status.json",
+      "timeout_seconds": 10,
+      "max_items": 25
+    },
+    {
+      "name": "edgepower",
+      "type": "edgepower",
+      "url": "https://edgepower.example.com/api/ops.json",
+      "timeout_seconds": 10,
+      "max_items": 25,
+      "headers": {
+        "Authorization": "Bearer ${EDGEPOWER_API_TOKEN}"
+      }
+    },
+    {
+      "name": "market-data",
+      "type": "market_data",
+      "url": "https://market-data.example.com/api/snapshot.json",
+      "timeout_seconds": 10,
+      "max_items": 25
+    }
+  ],
+  "schedules": [
+    {
+      "name": "weekday-morning-brief",
+      "enabled": false,
+      "command": "brief",
+      "interval_minutes": 1440,
+      "channels": ["ops"]
+    },
+    {
+      "name": "market-watch-hourly",
+      "enabled": false,
+      "command": "brief",
+      "interval_minutes": 60,
+      "channels": ["market-watch"]
+    }
+  ]
+}
+
